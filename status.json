@@ -9,5 +9,6 @@
     { "name": "API Gateway", "status": "operational" },
     { "name": "Authentication", "status": "operational" }
   ],
-  "incidents": []
+  "incidents": [],
+  "maintenance": []
 }
