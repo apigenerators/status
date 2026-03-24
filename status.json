@@ -1,0 +1,13 @@
+{
+  "overall": "operational",
+  "updatedAt": "2026-03-24T18:45:00Z",
+  "components": [
+    { "name": "Command Center", "status": "operational" },
+    { "name": "EndPlex", "status": "operational" },
+    { "name": "GraphQL Studio", "status": "operational" },
+    { "name": "API Studio", "status": "operational" },
+    { "name": "API Gateway", "status": "operational" },
+    { "name": "Authentication", "status": "operational" }
+  ],
+  "incidents": []
+}
