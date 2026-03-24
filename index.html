@@ -4,82 +4,150 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jundago Status</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
 <style>
 :root {
   --bg: #fafafa; --fg: #18181b; --muted: #71717a; --border: #e4e4e7;
-  --card: #fff; --green: #16a34a; --green-bg: #f0fdf4; --green-border: #bbf7d0;
+  --card: #ffffff; --card-hover: #f9f9fb;
+  --green: #16a34a; --green-bg: #f0fdf4; --green-border: #bbf7d0;
   --yellow: #ca8a04; --yellow-bg: #fefce8; --yellow-border: #fef08a;
   --orange: #ea580c; --orange-bg: #fff7ed; --orange-border: #fed7aa;
   --red: #dc2626; --red-bg: #fef2f2; --red-border: #fecaca;
-  --primary: #7c3aed;
+  --primary: #7c3aed; --primary-light: #ede9fe; --primary-dark: #6d28d9;
+  --gradient-start: #7c3aed; --gradient-end: #4f46e5;
 }
 @media(prefers-color-scheme:dark) {
   :root {
     --bg: #09090b; --fg: #fafafa; --muted: #a1a1aa; --border: #27272a;
-    --card: #18181b; --green-bg: #052e16; --green-border: #166534;
+    --card: #18181b; --card-hover: #1f1f23;
+    --green-bg: #052e16; --green-border: #166534;
     --yellow-bg: #422006; --yellow-border: #854d0e;
     --orange-bg: #431407; --orange-border: #9a3412;
     --red-bg: #450a0a; --red-border: #991b1b;
+    --primary-light: #2e1065;
   }
 }
 * { margin:0; padding:0; box-sizing:border-box; }
-body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--fg); line-height:1.6; }
-.container { max-width:680px; margin:0 auto; padding:24px 16px; }
-header { display:flex; align-items:center; justify-content:space-between; padding:16px 0; border-bottom:1px solid var(--border); margin-bottom:24px; }
-.logo { font-weight:800; font-size:14px; letter-spacing:0.5px; color:var(--primary); }
-.subtitle { font-size:13px; color:var(--muted); }
-.banner { padding:16px 20px; border-radius:8px; margin-bottom:32px; border:1px solid; }
-.banner.operational { background:var(--green-bg); border-color:var(--green-border); color:var(--green); }
-.banner.degraded { background:var(--yellow-bg); border-color:var(--yellow-border); color:var(--yellow); }
-.banner.partial { background:var(--orange-bg); border-color:var(--orange-border); color:var(--orange); }
-.banner.major { background:var(--red-bg); border-color:var(--red-border); color:var(--red); }
-.banner h2 { font-size:16px; font-weight:700; }
-.banner p { font-size:12px; opacity:0.8; margin-top:2px; }
-.section-title { font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; color:var(--muted); margin-bottom:12px; }
-.component { display:flex; align-items:center; justify-content:space-between; padding:12px 0; border-bottom:1px solid var(--border); }
+body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--fg); line-height:1.6; min-height:100vh; }
+
+/* Header bar */
+.header-bar {
+  background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+  padding: 0;
+}
+.header-inner {
+  max-width: 720px; margin: 0 auto; padding: 24px 20px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.logo { display:flex; align-items:center; gap:8px; text-decoration:none; }
+.logo-icon { font-size:20px; }
+.logo-text { font-weight:800; font-size:15px; letter-spacing:1px; color:#fff; }
+.header-link { font-size:13px; color:rgba(255,255,255,0.8); text-decoration:none; }
+.header-link:hover { color:#fff; }
+
+.container { max-width:720px; margin:0 auto; padding:24px 20px 40px; }
+
+/* Banner */
+.banner {
+  padding:20px 24px; border-radius:12px; margin-bottom:32px;
+  border:1px solid; display:flex; align-items:center; gap:12px;
+}
+.banner.operational { background:var(--green-bg); border-color:var(--green-border); }
+.banner.degraded { background:var(--yellow-bg); border-color:var(--yellow-border); }
+.banner.partial { background:var(--orange-bg); border-color:var(--orange-border); }
+.banner.major { background:var(--red-bg); border-color:var(--red-border); }
+.banner-icon { font-size:24px; flex-shrink:0; }
+.banner h2 { font-size:16px; font-weight:700; color:var(--fg); }
+.banner p { font-size:12px; color:var(--muted); margin-top:2px; }
+
+/* Section titles */
+.section-title {
+  font-size:11px; font-weight:700; text-transform:uppercase;
+  letter-spacing:1px; color:var(--muted); margin-bottom:12px; margin-top:32px;
+}
+.section-title:first-of-type { margin-top:0; }
+
+/* Components */
+.components-card {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:12px; overflow:hidden;
+}
+.component {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:14px 20px; border-bottom:1px solid var(--border);
+  transition: background 0.15s;
+}
 .component:last-child { border-bottom:none; }
+.component:hover { background:var(--card-hover); }
 .component-name { font-size:14px; font-weight:500; }
-.component-status { font-size:13px; display:flex; align-items:center; gap:6px; }
-.dot { width:8px; height:8px; border-radius:50%; display:inline-block; }
-.dot.operational { background:var(--green); }
-.dot.degraded { background:var(--yellow); }
-.dot.partial_outage { background:var(--orange); }
-.dot.major_outage { background:var(--red); }
-.components-card { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:4px 16px; margin-bottom:32px; }
-.incident { margin-bottom:20px; }
-.incident-header { display:flex; align-items:center; gap:8px; margin-bottom:8px; }
-.incident-date { font-size:12px; color:var(--muted); font-weight:600; }
+.component-status { font-size:13px; display:flex; align-items:center; gap:8px; color:var(--muted); }
+.dot { width:10px; height:10px; border-radius:50%; display:inline-block; flex-shrink:0; }
+.dot.operational { background:var(--green); box-shadow:0 0 0 3px var(--green-bg); }
+.dot.degraded { background:var(--yellow); box-shadow:0 0 0 3px var(--yellow-bg); }
+.dot.partial_outage { background:var(--orange); box-shadow:0 0 0 3px var(--orange-bg); }
+.dot.major_outage { background:var(--red); box-shadow:0 0 0 3px var(--red-bg); }
+
+/* Incidents */
+.incident { margin-bottom:24px; }
+.incident-header { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
 .incident-title { font-size:14px; font-weight:600; }
-.incident-badge { font-size:11px; font-weight:600; text-transform:uppercase; padding:2px 8px; border-radius:4px; }
+.incident-badge {
+  font-size:10px; font-weight:700; text-transform:uppercase;
+  padding:3px 10px; border-radius:100px; letter-spacing:0.5px;
+}
 .incident-badge.investigating { background:var(--yellow-bg); color:var(--yellow); border:1px solid var(--yellow-border); }
 .incident-badge.identified { background:var(--orange-bg); color:var(--orange); border:1px solid var(--orange-border); }
 .incident-badge.monitoring { background:var(--yellow-bg); color:var(--yellow); border:1px solid var(--yellow-border); }
 .incident-badge.resolved { background:var(--green-bg); color:var(--green); border:1px solid var(--green-border); }
-.update { padding:8px 0 8px 16px; border-left:2px solid var(--border); margin-left:4px; }
-.update-time { font-size:11px; color:var(--muted); font-weight:600; text-transform:uppercase; }
-.update-message { font-size:13px; color:var(--fg); margin-top:2px; }
-.uptime-bar { display:flex; gap:1px; height:28px; margin:8px 0 4px; }
-.uptime-day { flex:1; border-radius:2px; min-width:2px; }
-.uptime-day.up { background:var(--green); opacity:0.7; }
-.uptime-day.down { background:var(--red); opacity:0.9; }
-.uptime-day:hover { opacity:1; }
+.update { padding:10px 0 10px 20px; border-left:2px solid var(--border); margin-left:6px; }
+.update-time { font-size:11px; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:0.3px; }
+.update-message { font-size:13px; color:var(--fg); margin-top:3px; line-height:1.5; }
+.no-incidents { font-size:13px; color:var(--muted); padding:16px 0; }
+
+/* Uptime bar */
+.uptime-bar { display:flex; gap:1px; height:32px; margin:8px 0 6px; border-radius:4px; overflow:hidden; }
+.uptime-day { flex:1; min-width:2px; transition:opacity 0.15s; }
+.uptime-day.up { background:var(--green); opacity:0.6; }
+.uptime-day.down { background:var(--red); opacity:0.85; }
+.uptime-day:hover { opacity:1 !important; }
 .uptime-label { display:flex; justify-content:space-between; font-size:11px; color:var(--muted); }
-.no-incidents { font-size:13px; color:var(--muted); padding:12px 0; }
-footer { margin-top:40px; padding-top:16px; border-top:1px solid var(--border); text-align:center; font-size:12px; color:var(--muted); }
+.uptime-pct { font-size:20px; font-weight:700; color:var(--green); margin-top:4px; }
+
+/* Footer */
+footer {
+  margin-top:48px; padding-top:20px; border-top:1px solid var(--border);
+  display:flex; align-items:center; justify-content:space-between;
+  font-size:12px; color:var(--muted);
+}
 footer a { color:var(--primary); text-decoration:none; }
-#loading { text-align:center; padding:40px; color:var(--muted); }
+footer a:hover { text-decoration:underline; }
+
+/* Loading */
+#loading { text-align:center; padding:60px 0; color:var(--muted); }
+.spinner { display:inline-block; width:20px; height:20px; border:2px solid var(--border); border-top-color:var(--primary); border-radius:50%; animation:spin 0.6s linear infinite; margin-bottom:12px; }
+@keyframes spin { to { transform:rotate(360deg); } }
+
+/* Pulse for active incidents */
+@keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.5; } }
+.dot.degraded, .dot.partial_outage, .dot.major_outage { animation: pulse 2s ease-in-out infinite; }
 </style>
 </head>
 <body>
+<div class="header-bar">
+  <div class="header-inner">
+    <a href="https://jundago.com" class="logo">
+      <span class="logo-icon">&#9889;</span>
+      <span class="logo-text">JUNDAGO</span>
+    </a>
+    <a href="https://jundago.com" class="header-link">Go to Command Center &rarr;</a>
+  </div>
+</div>
 <div class="container">
-  <header>
-    <span class="logo">JUNDAGO</span>
-    <span class="subtitle">Platform Status</span>
-  </header>
-  <div id="loading">Loading status...</div>
+  <div id="loading"><div class="spinner"></div><br>Loading status...</div>
   <div id="app" style="display:none"></div>
   <footer>
-    Jundago Command Center Suite &mdash; <a href="https://jundago.com">jundago.com</a>
+    <span>Jundago Command Center Suite</span>
+    <a href="https://github.com/jundago/status">Incident History</a>
   </footer>
 </div>
 <script>
@@ -89,17 +157,13 @@ const STATUS_LABELS = {
   partial_outage: 'Partial Outage',
   major_outage: 'Major Outage',
 };
-const BANNER_CLASS = {
-  operational: 'operational',
-  degraded: 'degraded',
-  partial_outage: 'partial',
-  major_outage: 'major',
-};
-const BANNER_ICON = {
-  operational: '\u2705',
-  degraded: '\u26a0\ufe0f',
-  partial_outage: '\ud83d\udfe0',
-  major_outage: '\ud83d\udd34',
+const BANNER_CLASS = { operational:'operational', degraded:'degraded', partial_outage:'partial', major_outage:'major' };
+const BANNER_ICON = { operational:'\u2705', degraded:'\u26a0\ufe0f', partial_outage:'\ud83d\udfe0', major_outage:'\ud83d\udd34' };
+const BANNER_TITLE = {
+  operational: 'All Systems Operational',
+  degraded: 'Degraded Performance',
+  partial_outage: 'Partial System Outage',
+  major_outage: 'Major System Outage',
 };
 
 function timeAgo(ts) {
@@ -110,91 +174,75 @@ function timeAgo(ts) {
 function renderUptime(incidents) {
   const days = [];
   const now = new Date();
+  let downDays = 0;
   for (let i = 89; i >= 0; i--) {
     const d = new Date(now); d.setDate(d.getDate() - i);
     const dateStr = d.toISOString().slice(0, 10);
     const hadIncident = incidents.some(inc =>
       inc.updates?.some(u => u.timestamp?.startsWith(dateStr) && u.status !== 'resolved')
     );
-    days.push(`<div class="uptime-day ${hadIncident ? 'down' : 'up'}" title="${dateStr}"></div>`);
+    if (hadIncident) downDays++;
+    days.push('<div class="uptime-day ' + (hadIncident ? 'down' : 'up') + '" title="' + dateStr + '"></div>');
   }
-  const incidentDays = incidents.filter(i => i.status !== 'resolved').length;
-  const uptime = ((90 - incidentDays) / 90 * 100).toFixed(2);
-  return `
-    <div class="section-title" style="margin-top:32px">90-Day Uptime</div>
-    <div class="uptime-bar">${days.join('')}</div>
-    <div class="uptime-label"><span>90 days ago</span><span>${uptime}% uptime</span><span>Today</span></div>
-  `;
+  const uptime = ((90 - downDays) / 90 * 100).toFixed(2);
+  return '<div class="section-title">90-Day Uptime</div>' +
+    '<div class="uptime-pct">' + uptime + '%</div>' +
+    '<div class="uptime-bar">' + days.join('') + '</div>' +
+    '<div class="uptime-label"><span>90 days ago</span><span>Today</span></div>';
 }
 
 function render(data) {
   const overall = data.overall || 'operational';
-  const bannerLabel = overall === 'operational'
-    ? 'All Systems Operational'
-    : STATUS_LABELS[overall] || overall;
 
-  let componentsHtml = data.components.map(c => `
-    <div class="component">
-      <span class="component-name">${c.name}</span>
-      <span class="component-status">
-        <span class="dot ${c.status}"></span>
-        ${STATUS_LABELS[c.status] || c.status}
-      </span>
-    </div>
-  `).join('');
+  let componentsHtml = data.components.map(function(c) {
+    return '<div class="component"><span class="component-name">' + c.name +
+      '</span><span class="component-status"><span class="dot ' + c.status +
+      '"></span>' + (STATUS_LABELS[c.status] || c.status) + '</span></div>';
+  }).join('');
 
   let incidentsHtml = '';
   if (data.incidents && data.incidents.length > 0) {
-    incidentsHtml = data.incidents.map(inc => {
-      const latestStatus = inc.updates?.[inc.updates.length - 1]?.status || inc.status;
-      const updatesHtml = (inc.updates || []).map(u => `
-        <div class="update">
-          <div class="update-time">${u.status} &mdash; ${timeAgo(u.timestamp)}</div>
-          <div class="update-message">${u.message}</div>
-        </div>
-      `).join('');
-      return `
-        <div class="incident">
-          <div class="incident-header">
-            <span class="incident-badge ${latestStatus}">${latestStatus}</span>
-            <span class="incident-title">${inc.title}</span>
-          </div>
-          ${updatesHtml}
-        </div>
-      `;
+    incidentsHtml = data.incidents.slice(0, 10).map(function(inc) {
+      var latestStatus = inc.updates && inc.updates.length ? inc.updates[inc.updates.length - 1].status : inc.status;
+      var updatesHtml = (inc.updates || []).map(function(u) {
+        return '<div class="update"><div class="update-time">' + u.status + ' &mdash; ' +
+          timeAgo(u.timestamp) + '</div><div class="update-message">' + u.message + '</div></div>';
+      }).join('');
+      return '<div class="incident"><div class="incident-header"><span class="incident-badge ' +
+        latestStatus + '">' + latestStatus + '</span><span class="incident-title">' +
+        inc.title + '</span></div>' + updatesHtml + '</div>';
     }).join('');
   } else {
-    incidentsHtml = '<div class="no-incidents">No incidents reported.</div>';
+    incidentsHtml = '<div class="no-incidents">No incidents reported in the last 90 days.</div>';
   }
 
-  document.getElementById('app').innerHTML = `
-    <div class="banner ${BANNER_CLASS[overall] || 'operational'}">
-      <h2>${BANNER_ICON[overall] || ''} ${bannerLabel}</h2>
-      <p>Last updated: ${timeAgo(data.updatedAt)}</p>
-    </div>
-    <div class="section-title">Components</div>
-    <div class="components-card">${componentsHtml}</div>
-    <div class="section-title">Incidents</div>
-    ${incidentsHtml}
-    ${renderUptime(data.incidents || [])}
-  `;
+  document.getElementById('app').innerHTML =
+    '<div class="banner ' + (BANNER_CLASS[overall] || 'operational') + '">' +
+    '<span class="banner-icon">' + (BANNER_ICON[overall] || '') + '</span><div>' +
+    '<h2>' + (BANNER_TITLE[overall] || overall) + '</h2>' +
+    '<p>Last checked: ' + timeAgo(data.updatedAt) + '</p></div></div>' +
+    '<div class="section-title">Components</div>' +
+    '<div class="components-card">' + componentsHtml + '</div>' +
+    '<div class="section-title">Recent Incidents</div>' +
+    incidentsHtml +
+    renderUptime(data.incidents || []);
+
   document.getElementById('app').style.display = 'block';
   document.getElementById('loading').style.display = 'none';
 }
 
 fetch('status.json?t=' + Date.now())
-  .then(r => r.json())
+  .then(function(r) { return r.json(); })
   .then(render)
-  .catch(() => {
-    document.getElementById('loading').textContent = 'Unable to load status. Please try again later.';
+  .catch(function() {
+    document.getElementById('loading').innerHTML = 'Unable to load status. Please try again later.';
   });
 
-// Auto-refresh every 60 seconds
-setInterval(() => {
+setInterval(function() {
   fetch('status.json?t=' + Date.now())
-    .then(r => r.json())
+    .then(function(r) { return r.json(); })
     .then(render)
-    .catch(() => {});
+    .catch(function() {});
 }, 60000);
 </script>
 </body>
