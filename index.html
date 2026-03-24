@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jundago Status</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
 <style>
 :root {
   --bg: #fafafa; --fg: #18181b; --muted: #71717a; --border: #e4e4e7;
@@ -13,8 +12,7 @@
   --yellow: #ca8a04; --yellow-bg: #fefce8; --yellow-border: #fef08a;
   --orange: #ea580c; --orange-bg: #fff7ed; --orange-border: #fed7aa;
   --red: #dc2626; --red-bg: #fef2f2; --red-border: #fecaca;
-  --primary: #7c3aed; --primary-light: #ede9fe; --primary-dark: #6d28d9;
-  --gradient-start: #7c3aed; --gradient-end: #4f46e5;
+  --primary: #7c3aed;
 }
 @media(prefers-color-scheme:dark) {
   :root {
@@ -24,167 +22,127 @@
     --yellow-bg: #422006; --yellow-border: #854d0e;
     --orange-bg: #431407; --orange-border: #9a3412;
     --red-bg: #450a0a; --red-border: #991b1b;
-    --primary-light: #2e1065;
   }
 }
 * { margin:0; padding:0; box-sizing:border-box; }
 body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--fg); line-height:1.6; min-height:100vh; }
-
-/* Header bar */
-.header-bar {
-  background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
-  padding: 0;
-}
+.header-bar { border-bottom:1px solid var(--border); }
 .header-inner {
-  max-width: 720px; margin: 0 auto; padding: 24px 20px;
-  display: flex; align-items: center; justify-content: space-between;
+  max-width:720px; margin:0 auto; padding:16px 20px;
+  display:flex; align-items:center; justify-content:space-between;
 }
-.logo { display:flex; align-items:center; gap:8px; text-decoration:none; }
-.logo-icon { font-size:20px; }
-.logo-text { font-weight:800; font-size:15px; letter-spacing:1px; color:#fff; }
-.header-link { font-size:13px; color:rgba(255,255,255,0.8); text-decoration:none; }
-.header-link:hover { color:#fff; }
-
+.logo { font-weight:700; font-size:14px; letter-spacing:0.5px; color:var(--fg); text-decoration:none; }
+.header-link { font-size:13px; color:var(--muted); text-decoration:none; }
+.header-link:hover { color:var(--fg); }
 .container { max-width:720px; margin:0 auto; padding:24px 20px 40px; }
-
-/* Banner */
-.banner {
-  padding:20px 24px; border-radius:12px; margin-bottom:32px;
-  border:1px solid; display:flex; align-items:center; gap:12px;
-}
+.banner { padding:20px 24px; border-radius:8px; margin-bottom:32px; border:1px solid; }
 .banner.operational { background:var(--green-bg); border-color:var(--green-border); }
 .banner.degraded { background:var(--yellow-bg); border-color:var(--yellow-border); }
 .banner.partial { background:var(--orange-bg); border-color:var(--orange-border); }
 .banner.major { background:var(--red-bg); border-color:var(--red-border); }
-.banner-icon { font-size:24px; flex-shrink:0; }
-.banner h2 { font-size:16px; font-weight:700; color:var(--fg); }
+.banner h2 { font-size:15px; font-weight:600; color:var(--fg); }
 .banner p { font-size:12px; color:var(--muted); margin-top:2px; }
-
-/* Section titles */
 .section-title {
-  font-size:11px; font-weight:700; text-transform:uppercase;
-  letter-spacing:1px; color:var(--muted); margin-bottom:12px; margin-top:32px;
+  font-size:11px; font-weight:600; text-transform:uppercase;
+  letter-spacing:0.8px; color:var(--muted); margin-bottom:10px; margin-top:32px;
 }
 .section-title:first-of-type { margin-top:0; }
-
-/* Components */
-.components-card {
-  background:var(--card); border:1px solid var(--border);
-  border-radius:12px; overflow:hidden;
-}
+.components-card { background:var(--card); border:1px solid var(--border); border-radius:8px; overflow:hidden; }
 .component {
   display:flex; align-items:center; justify-content:space-between;
-  padding:14px 20px; border-bottom:1px solid var(--border);
-  transition: background 0.15s;
+  padding:12px 16px; border-bottom:1px solid var(--border);
 }
 .component:last-child { border-bottom:none; }
-.component:hover { background:var(--card-hover); }
 .component-name { font-size:14px; font-weight:500; }
 .component-status { font-size:13px; display:flex; align-items:center; gap:8px; color:var(--muted); }
-.dot { width:10px; height:10px; border-radius:50%; display:inline-block; flex-shrink:0; }
-.dot.operational { background:var(--green); box-shadow:0 0 0 3px var(--green-bg); }
-.dot.degraded { background:var(--yellow); box-shadow:0 0 0 3px var(--yellow-bg); }
-.dot.partial_outage { background:var(--orange); box-shadow:0 0 0 3px var(--orange-bg); }
-.dot.major_outage { background:var(--red); box-shadow:0 0 0 3px var(--red-bg); }
-
-/* Incidents */
-.incident { margin-bottom:24px; }
-.incident-header { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+.dot { width:8px; height:8px; border-radius:50%; display:inline-block; flex-shrink:0; }
+.dot.operational { background:var(--green); }
+.dot.degraded { background:var(--yellow); }
+.dot.partial_outage { background:var(--orange); }
+.dot.major_outage { background:var(--red); }
+.incident { margin-bottom:20px; }
+.incident-header { display:flex; align-items:center; gap:8px; margin-bottom:8px; }
 .incident-title { font-size:14px; font-weight:600; }
 .incident-badge {
-  font-size:10px; font-weight:700; text-transform:uppercase;
-  padding:3px 10px; border-radius:100px; letter-spacing:0.5px;
+  font-size:10px; font-weight:600; text-transform:uppercase;
+  padding:2px 8px; border-radius:4px; letter-spacing:0.3px;
 }
 .incident-badge.investigating { background:var(--yellow-bg); color:var(--yellow); border:1px solid var(--yellow-border); }
 .incident-badge.identified { background:var(--orange-bg); color:var(--orange); border:1px solid var(--orange-border); }
 .incident-badge.monitoring { background:var(--yellow-bg); color:var(--yellow); border:1px solid var(--yellow-border); }
 .incident-badge.resolved { background:var(--green-bg); color:var(--green); border:1px solid var(--green-border); }
-.update { padding:10px 0 10px 20px; border-left:2px solid var(--border); margin-left:6px; }
-.update-time { font-size:11px; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:0.3px; }
-.update-message { font-size:13px; color:var(--fg); margin-top:3px; line-height:1.5; }
-.no-incidents { font-size:13px; color:var(--muted); padding:16px 0; }
-
-/* Uptime bar */
-.uptime-bar { display:flex; gap:1px; height:32px; margin:8px 0 6px; border-radius:4px; overflow:hidden; }
-.uptime-day { flex:1; min-width:2px; transition:opacity 0.15s; }
-.uptime-day.up { background:var(--green); opacity:0.6; }
-.uptime-day.down { background:var(--red); opacity:0.85; }
-.uptime-day:hover { opacity:1 !important; }
+.update { padding:8px 0 8px 16px; border-left:2px solid var(--border); margin-left:4px; }
+.update-time { font-size:11px; color:var(--muted); font-weight:600; text-transform:uppercase; }
+.update-message { font-size:13px; color:var(--fg); margin-top:2px; line-height:1.5; }
+.no-incidents { font-size:13px; color:var(--muted); padding:12px 0; }
+.uptime-bar { display:flex; gap:1px; height:28px; margin:8px 0 4px; border-radius:3px; overflow:hidden; }
+.uptime-day { flex:1; min-width:2px; }
+.uptime-day.up { background:var(--green); opacity:0.5; }
+.uptime-day.down { background:var(--red); opacity:0.8; }
+.uptime-day:hover { opacity:1; }
 .uptime-label { display:flex; justify-content:space-between; font-size:11px; color:var(--muted); }
-.uptime-pct { font-size:20px; font-weight:700; color:var(--green); margin-top:4px; }
-
-/* Footer */
+.uptime-pct { font-size:18px; font-weight:700; color:var(--fg); margin-top:4px; }
 footer {
-  margin-top:48px; padding-top:20px; border-top:1px solid var(--border);
+  margin-top:48px; padding-top:16px; border-top:1px solid var(--border);
   display:flex; align-items:center; justify-content:space-between;
   font-size:12px; color:var(--muted);
 }
-footer a { color:var(--primary); text-decoration:none; }
-footer a:hover { text-decoration:underline; }
-
-/* Loading */
-#loading { text-align:center; padding:60px 0; color:var(--muted); }
-.spinner { display:inline-block; width:20px; height:20px; border:2px solid var(--border); border-top-color:var(--primary); border-radius:50%; animation:spin 0.6s linear infinite; margin-bottom:12px; }
-@keyframes spin { to { transform:rotate(360deg); } }
-
-/* Pulse for active incidents */
-@keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.5; } }
-.dot.degraded, .dot.partial_outage, .dot.major_outage { animation: pulse 2s ease-in-out infinite; }
+footer a { color:var(--muted); text-decoration:none; }
+footer a:hover { color:var(--fg); }
+#loading { text-align:center; padding:60px 0; color:var(--muted); font-size:13px; }
 </style>
 </head>
 <body>
 <div class="header-bar">
   <div class="header-inner">
-    <a href="https://jundago.com" class="logo">
-      <span class="logo-icon">&#9889;</span>
-      <span class="logo-text">JUNDAGO</span>
-    </a>
-    <a href="https://jundago.com" class="header-link">Go to Command Center &rarr;</a>
+    <a href="https://jundago.com" class="logo">Jundago Status</a>
+    <a href="https://jundago.com" class="header-link">Command Center</a>
   </div>
 </div>
 <div class="container">
-  <div id="loading"><div class="spinner"></div><br>Loading status...</div>
+  <div id="loading">Loading status...</div>
   <div id="app" style="display:none"></div>
   <footer>
     <span>Jundago Command Center Suite</span>
-    <a href="https://github.com/jundago/status">Incident History</a>
+    <a href="https://github.com/jundago/status">Incident history</a>
   </footer>
 </div>
 <script>
-const STATUS_LABELS = {
+var STATUS_LABELS = {
   operational: 'Operational',
   degraded: 'Degraded Performance',
   partial_outage: 'Partial Outage',
   major_outage: 'Major Outage',
 };
-const BANNER_CLASS = { operational:'operational', degraded:'degraded', partial_outage:'partial', major_outage:'major' };
-const BANNER_ICON = { operational:'\u2705', degraded:'\u26a0\ufe0f', partial_outage:'\ud83d\udfe0', major_outage:'\ud83d\udd34' };
-const BANNER_TITLE = {
+var BANNER_CLASS = { operational:'operational', degraded:'degraded', partial_outage:'partial', major_outage:'major' };
+var BANNER_TITLE = {
   operational: 'All Systems Operational',
   degraded: 'Degraded Performance',
   partial_outage: 'Partial System Outage',
   major_outage: 'Major System Outage',
 };
 
-function timeAgo(ts) {
-  const d = new Date(ts);
+function fmtTime(ts) {
+  var d = new Date(ts);
   return d.toLocaleString('en-US', { month:'short', day:'numeric', hour:'2-digit', minute:'2-digit', timeZone:'UTC', timeZoneName:'short' });
 }
 
 function renderUptime(incidents) {
-  const days = [];
-  const now = new Date();
-  let downDays = 0;
-  for (let i = 89; i >= 0; i--) {
-    const d = new Date(now); d.setDate(d.getDate() - i);
-    const dateStr = d.toISOString().slice(0, 10);
-    const hadIncident = incidents.some(inc =>
-      inc.updates?.some(u => u.timestamp?.startsWith(dateStr) && u.status !== 'resolved')
-    );
+  var days = [];
+  var now = new Date();
+  var downDays = 0;
+  for (var i = 89; i >= 0; i--) {
+    var d = new Date(now); d.setDate(d.getDate() - i);
+    var dateStr = d.toISOString().slice(0, 10);
+    var hadIncident = incidents.some(function(inc) {
+      return (inc.updates || []).some(function(u) {
+        return u.timestamp && u.timestamp.startsWith(dateStr) && u.status !== 'resolved';
+      });
+    });
     if (hadIncident) downDays++;
     days.push('<div class="uptime-day ' + (hadIncident ? 'down' : 'up') + '" title="' + dateStr + '"></div>');
   }
-  const uptime = ((90 - downDays) / 90 * 100).toFixed(2);
+  var uptime = ((90 - downDays) / 90 * 100).toFixed(2);
   return '<div class="section-title">90-Day Uptime</div>' +
     '<div class="uptime-pct">' + uptime + '%</div>' +
     '<div class="uptime-bar">' + days.join('') + '</div>' +
@@ -192,21 +150,21 @@ function renderUptime(incidents) {
 }
 
 function render(data) {
-  const overall = data.overall || 'operational';
+  var overall = data.overall || 'operational';
 
-  let componentsHtml = data.components.map(function(c) {
+  var componentsHtml = data.components.map(function(c) {
     return '<div class="component"><span class="component-name">' + c.name +
       '</span><span class="component-status"><span class="dot ' + c.status +
       '"></span>' + (STATUS_LABELS[c.status] || c.status) + '</span></div>';
   }).join('');
 
-  let incidentsHtml = '';
+  var incidentsHtml = '';
   if (data.incidents && data.incidents.length > 0) {
     incidentsHtml = data.incidents.slice(0, 10).map(function(inc) {
       var latestStatus = inc.updates && inc.updates.length ? inc.updates[inc.updates.length - 1].status : inc.status;
       var updatesHtml = (inc.updates || []).map(function(u) {
-        return '<div class="update"><div class="update-time">' + u.status + ' &mdash; ' +
-          timeAgo(u.timestamp) + '</div><div class="update-message">' + u.message + '</div></div>';
+        return '<div class="update"><div class="update-time">' + u.status + ' — ' +
+          fmtTime(u.timestamp) + '</div><div class="update-message">' + u.message + '</div></div>';
       }).join('');
       return '<div class="incident"><div class="incident-header"><span class="incident-badge ' +
         latestStatus + '">' + latestStatus + '</span><span class="incident-title">' +
@@ -218,9 +176,8 @@ function render(data) {
 
   document.getElementById('app').innerHTML =
     '<div class="banner ' + (BANNER_CLASS[overall] || 'operational') + '">' +
-    '<span class="banner-icon">' + (BANNER_ICON[overall] || '') + '</span><div>' +
     '<h2>' + (BANNER_TITLE[overall] || overall) + '</h2>' +
-    '<p>Last checked: ' + timeAgo(data.updatedAt) + '</p></div></div>' +
+    '<p>Last checked ' + fmtTime(data.updatedAt) + '</p></div>' +
     '<div class="section-title">Components</div>' +
     '<div class="components-card">' + componentsHtml + '</div>' +
     '<div class="section-title">Recent Incidents</div>' +
@@ -235,7 +192,7 @@ fetch('status.json?t=' + Date.now())
   .then(function(r) { return r.json(); })
   .then(render)
   .catch(function() {
-    document.getElementById('loading').innerHTML = 'Unable to load status. Please try again later.';
+    document.getElementById('loading').textContent = 'Unable to load status.';
   });
 
 setInterval(function() {
