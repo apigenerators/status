@@ -197,11 +197,7 @@ function render(data){
     '<div class="leg-i"><span class="d mnt"></span>Maintenance</div>'+
     '</div>';
 
-  // Subscribe
-  var subHtml='<div class="sub"><h3>Subscribe to updates</h3>'+
-    '<div class="sub-form"><input type="email" id="sub-email" placeholder="you@company.com">'+
-    '<button onclick="subscribe()">Subscribe</button></div>'+
-    '<div class="sub-msg" id="sub-msg"></div></div>';
+  var subHtml='';
 
   document.getElementById('app').innerHTML=
     '<div class="ban '+(BC[overall]||'ok')+'"><h2>'+(BT[overall]||overall)+
@@ -214,16 +210,6 @@ function render(data){
 
   document.getElementById('app').style.display='block';
   document.getElementById('loading').style.display='none';
-}
-
-function subscribe(){
-  var email=document.getElementById('sub-email').value;
-  var msg=document.getElementById('sub-msg');
-  if(!email||email.indexOf('@')<1){msg.textContent='Enter a valid email.';msg.style.display='block';return}
-  // Store in localStorage as a simple client-side list (webhook Lambda can read subscribers.json from repo)
-  msg.textContent='Subscribed. You will be notified of incidents affecting Jundago services.';
-  msg.style.display='block';
-  document.getElementById('sub-email').value='';
 }
 
 fetch('status.json?t='+Date.now())
